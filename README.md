@@ -1,14 +1,14 @@
 # Predicción de Incumplimiento de Credito 💳
 
-![Predicción del abandono de clientes](images/raw/Portada-abandono-clientes.png)
-
-Clasificación del incumplimiento de pago de clientes de tarjetas de crédito utilizando el [conjunto de datos de la UCI](https://archive.ics.uci.edu/ml/datasets/default+of+credit+card+clients) y técnicas de aprendizaje automático.
+![Predicción de Incumplimiento de Credito](images/raw/portada-endeudamiento.png)
 
 ## Descripción General del Proyecto
 
-# Nombre del Proyecto
+Este proyecto tiene como objetivo identificar los principales factores que influyen en el incumplimiento del pago de tarjetas de crédito y desarrollar un modelo predictivo capaz de estimar la probabilidad de que un cliente incurra en morosidad.
 
-Breve descripción del problema y del objetivo del proyecto.
+Para ello, se emplean algoritmos de machine learning supervisado utilizando información demográfica, financiera e histórica de los clientes. Además de construir un modelo de predicción, el proyecto busca analizar la importancia de las variables que explican el riesgo de incumplimiento.
+
+Entre los algoritmos evaluados se encuentran Logistic Regression, Random Forest y Support Vector Machines(SVM), comparando su desempeño para seleccionar el modelo con mejores resultados en la clasificación de clientes morosos y no morosos.
 
 ## Contenidos 📖
 1. [**Requisitos**](#1)
@@ -67,18 +67,18 @@ import sys
 ### 2.3. Estructura del proyecto
 ```text
 ├── data/
-├── notebooks/
+│   ├── raw/
+│   └── processed/
 ├── images/
-├── models/
-├── src/
+│   ├── raw/
+│   └── processed/
+├── Prediccion-de-Incumplimiento-de-Credito.ipynb
 ├── requirements.txt
 └── README.md
 ```
 
-
 ## 3. Variables :floppy_disk:<a id="3"></a>
 
-**Descripción de variables de las bases de datos**
 | **Grupo de Variables** | **Nombre de la Variable** | **Descripción** | **Tipo de Dato** |
 |---------------------------|---------------------------|-----------------|------------------|
 | Información personal del cliente | `LIMIT_BAL` | Monto de la línea de crédito otorgada (en dólares taiwaneses), incluyendo el crédito individual y el crédito suplementario familiar. | Numérico (entero) |
@@ -115,49 +115,34 @@ La escala utilizada para las variables `Historial de pagos`:
 
 ## 4. Funcionamiento del script <a id="4"></a>
 
-El script realiza automáticamente las siguientes tareas:
+El script realiza las siguientes tareas:
 
-- Extraer datos de múltiples fuentes, incluyendo una base de datos remota en SQL Server.
+- 1. Importar y cargar librerias.
 
-- Formular la hipótesis y definir las preguntas analíticas que se buscarán responder.
+- 2. Cargar y preparar los datos.
 
-- Realizar el preprocesamiento y la limpieza de los datos, así como el Análisis Exploratorio de Datos (EDA), incluyendo análisis univariado, bivariado y multivariado.
+- 3. Preprocesamiento de los Datos.
 
-- Responder las preguntas analíticas mediante visualizaciones.
+- 4. Metodología de evaluación de modelos.
 
-- Desarrollar y desplegar visualizaciones interactivas en Power BI.
+- 5. Modelos de clasificación
 
-- Balancear el conjunto de datos utilizando el algoritmo **SMOTE** para sobremuestreo (*oversampling*).
+- 6. Conclusión
 
-- Realizar ingeniería de características (*Feature Engineering*) y escalamiento de variables.
+## 5. Resultado :bar_chart: <a id="5"></a>
 
-- Entrenar y evaluar modelos de aprendizaje automático.
-
-- Optimizar los modelos mediante el ajuste de hiperparámetros (*Hyperparameter Tuning*).
-
-- Realizar pruebas de predicción e implementar mejoras en el modelo.
-
-- Presentar las conclusiones y documentar el proyecto mediante la elaboración de un artículo o informe técnico.
-
-## 5. Resultado :bar_chart:<a id="5"></a>
+El siguiente gráfico de barras presenta un resumen de los resultados obtenidos durante la fase de entrenamiento y validación, en la que todos los algoritmos fueron entrenados utilizando sus mejores hiperparámetros (es decir, aquellos que maximizan el **F1-score** para la clase positiva), empleando ambas técnicas propuestas para abordar el problema del desbalance de clases.
 
 <table>
     <tr>
         <th> Precisión de los Modelos Entrenados </th>
     </tr>
     <tr>
-        <td><img src="images\processed\results.png"/></td>
+        <td><img src="images\processed\results.svg"/></td>
     </tr>
 </table>
 
-
-El siguiente gráfico de barras presenta un resumen de los resultados obtenidos durante la fase de entrenamiento y validación, en la que todos los algoritmos fueron entrenados utilizando sus mejores hiperparámetros (es decir, aquellos que maximizan el **F1-score** para la clase positiva), empleando ambas técnicas propuestas para abordar el problema del desbalance de clases.
-
-![](https://github.com/MatteoM95/Default-of-Credit-Card-Clients-Dataset-Analisys/blob/main/images/results.png)
-
 _Comparación del F1-score entre diferentes algoritmos_
-
-### Discusión
 
 * La **Regresión Logística** y las **Máquinas de Vectores de Soporte (Support Vector Machines, SVM)** mantienen el mismo rendimiento independientemente de la técnica utilizada para tratar el desbalance de clases. En cambio, esto no ocurre con **Random Forest**, probablemente porque los árboles de decisión requieren una gran cantidad de datos para lograr un buen desempeño, mientras que la técnica de submuestreo (*undersampling*) reduce la cantidad de datos disponibles para el entrenamiento.
 * En términos generales, las técnicas de **sobremuestreo (*oversampling*)** obtienen un rendimiento ligeramente superior al de las técnicas de **submuestreo (*undersampling*)**.
@@ -184,6 +169,14 @@ _LR: Logistic Regression, RF: Random Forest, SVM: Support Vector Machines,
 OS: Oversampling (SMOTE), US: Undersampling (Cluster Centroids)_
 
 _**Nota:** Las métricas obtenidas sobre el conjunto de prueba nunca deben utilizarse como información adicional para modificar el proceso de entrenamiento del modelo. Su único propósito es realizar una evaluación final e imparcial de su desempeño._
+
+## Conclusión <a id="6"></a>
+
+En este estudio se analizaron e implementaron diferentes algoritmos de aprendizaje supervisado, describiendo sus fundamentos matemáticos y aplicándolos al conjunto de datos de la UCI para construir un modelo de clasificación capaz de predecir si un cliente de tarjeta de crédito incurrirá en morosidad durante el mes siguiente.
+
+Los resultados muestran que el preprocesamiento de los datos mejora ligeramente el desempeño de los algoritmos en comparación con el uso de los datos originales. En particular, la aplicación del Análisis de Componentes Principales (PCA) permitió mantener un rendimiento similar, al mismo tiempo que redujo el costo computacional del entrenamiento.
+
+Asimismo, se combinaron técnicas de sobremuestreo (oversampling) y submuestreo (undersampling) con PCA para abordar el problema del desbalance de clases presente en el conjunto de datos. En general, las técnicas de sobremuestreo obtuvieron un desempeño ligeramente superior al del submuestreo, probablemente porque los modelos fueron entrenados con una mayor cantidad de observaciones. No obstante, todos los modelos implementados alcanzaron resultados comparables en términos de exactitud (accuracy).
 
 ## Licencia
 Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENSE](/LICENSE) para más detalles.
