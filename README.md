@@ -2,7 +2,7 @@
 
 ![Predicción de Incumplimiento de Credito](images/raw/portada-endeudamiento.png)
 
-## Descripción General del Proyecto
+## Descripción del Proyecto 📌🚀
 
 Este proyecto tiene como objetivo identificar los principales factores que influyen en el incumplimiento del pago de tarjetas de crédito y desarrollar un modelo predictivo capaz de estimar la probabilidad de que un cliente incurra en morosidad.
 
@@ -10,74 +10,36 @@ Para ello, se emplean algoritmos de machine learning supervisado utilizando info
 
 Entre los algoritmos evaluados se encuentran Logistic Regression, Random Forest y Support Vector Machines(SVM), comparando su desempeño para seleccionar el modelo con mejores resultados en la clasificación de clientes morosos y no morosos.
 
-## Contenidos 📖
-1. [**Requisitos**](#1)
-2. [**Instalación y uso**](#2)
-3. [**Variables**](#3)
-4. [**Funcionamiento del script**](#4)
-5. [**Resultado**](#5)
-6. [**Conclusiones**](#6)
+## Contenido 📖
 
-## 1. Requisitos ⚙️ <a id='1'></a>
-Para ejecutar este proyecto únicamente se requiere:
-<p align="left">
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="vscode" width="45" height="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original-wordmark.svg" alt="pandas" width="45" height="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="numpy" width="45" height="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="python" width="45" height="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" alt="jupyter" width="45" height="45"/>
-</p>
+1. [**Objetivos**](#objetivos)
+2. [**Dataset**](#dataset)
+3. [**Variables**](#variables)
+4. [**Requisitos**](#requisitos)
+5. [**Instalación y uso**](#instalacion-y-uso)
+6. [**Metodología**](#metodologia)
+7. [**Resultados**](#resultados)
+8. [**Conclusiones**](#conclusion)
 
-- Python
-- Pandas
-- Scikit-learn
-- XGBoost
-- Matplotlib
-- Seaborn
+## 1. Objetivos 🎯 <a id="objetivos"></a>
 
-## 2. Instalación y uso 🚀 <a id='2'></a>
+### 1.1. Objetivo general
+Desarrollar un modelo de aprendizaje supervisado capaz de predecir el incumplimiento del pago de tarjetas de crédito.
 
-### 2.1. Clonar el repositorio
+### 1.2. Objetivos específicos
+- Analizar el comportamiento de los clientes.
+- Identificar las variables más relevantes.
+- Comparar diferentes algoritmos.
+- Evaluar técnicas de balanceo de clases.
+- Seleccionar el modelo con mejor desempeño.
 
-1. Abrir una terminal o línea de comandos Git Bash.
+## 2. Dataset 📂 <a id="dataset"></a>
+- **Fuente**: UCI Machine Learning Repository
+- **Observaciones**: 30,000
+- **Variables**: 24
+- **Variable objetivo**: default.payment.next.month
 
-2. Ejecutar el siguiente comando para clonar el repositorio en tu máquina local:
-```bash
-git clone https://github.com/CarloEduardo/06-Prediccion-de-Incumplimiento-de-Credito.git
-```
-
-3. Establecer como directorio de trabajo la carpeta clonada.
-```
-cd \E:\07. GitHub\06-Prediccion-de-Incumplimiento-de-Credito\
-```
-
-### 2.2. Uso :monocle_face:
-
-1. Abrir el archivo 
-```bash
-Prediccion-de-Incumplimiento-de-Credito.ipynb
-```
-
-2. Instalar las bibliotecas requeridas. Estas se encuentran especificadas en el archivo `requirements.txt`.
-```python
-import sys
-!"{sys.executable}" -m pip install pandas numpy scipy matplotlib seaborn scikit-learn imbalanced-learn pydotplus graphviz
-```
-
-### 2.3. Estructura del proyecto
-```text
-├── data/
-│   ├── raw/
-│   └── processed/
-├── images/
-│   ├── raw/
-│   └── processed/
-├── Prediccion-de-Incumplimiento-de-Credito.ipynb
-├── requirements.txt
-└── README.md
-```
-
-## 3. Variables :floppy_disk:<a id="3"></a>
+## 3. Variables 📊 :floppy_disk:<a id="variables"></a>
 
 | **Grupo de Variables** | **Nombre de la Variable** | **Descripción** | **Tipo de Dato** |
 |---------------------------|---------------------------|-----------------|------------------|
@@ -113,23 +75,141 @@ La escala utilizada para las variables `Historial de pagos`:
 - **8:** Retraso de ocho meses.
 - **9:** Retraso de nueve meses o más.
 
-## 4. Funcionamiento del script <a id="4"></a>
+## 4. Requisitos 🛠️ <a id='requisitos'></a>
 
-El script realiza las siguientes tareas:
+Para ejecutar este proyecto únicamente se requiere:
+<p align="left">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="vscode" width="45" height="45"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original-wordmark.svg" alt="pandas" width="45" height="45"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="numpy" width="45" height="45"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="python" width="45" height="45"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" alt="jupyter" width="45" height="45"/>
+</p>
 
-- 1. Importar y cargar librerias.
+- Github
+- Git
+- Python
+- Jupyter
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- Matplotlib
+- Seaborn
 
-- 2. Cargar y preparar los datos.
+## 5. Instalación y uso 🚀 <a id='instalación-y-uso'></a>
 
-- 3. Preprocesamiento de los Datos.
+### 5.1. Clonar el repositorio ⚙
 
-- 4. Metodología de evaluación de modelos.
+1. Abrir una terminal o línea de comandos Git Bash.
 
-- 5. Modelos de clasificación
+2. Ejecutar el siguiente comando para clonar el repositorio en tu máquina local:
+```bash
+git clone https://github.com/CarloEduardo/06-Prediccion-de-Incumplimiento-de-Credito.git
+```
 
-- 6. Conclusión
+3. Establecer como directorio de trabajo la carpeta clonada.
+```
+cd \E:\07. GitHub\06-Prediccion-de-Incumplimiento-de-Credito\
+```
 
-## 5. Resultado :bar_chart: <a id="5"></a>
+### 5.2. Estructura 📁
+```text
+├── data/
+│   ├── raw/
+│   └── processed/
+├── images/
+│   ├── raw/
+│   └── processed/
+├── Prediccion-de-Incumplimiento-de-Credito.ipynb
+├── requirements.txt
+└── README.md
+```
+
+### 5.3. Uso :monocle_face:
+
+1. Abrir el archivo 
+```bash
+Prediccion-de-Incumplimiento-de-Credito.ipynb
+```
+
+2. Instalar las bibliotecas requeridas. Estas se encuentran especificadas en el archivo `requirements.txt`.
+```python
+import sys
+!"{sys.executable}" -m pip install pandas numpy scipy matplotlib seaborn scikit-learn imbalanced-learn pydotplus graphviz
+```
+
+
+
+## 6. Metodología 🔄 <a id="metodología"></a>
+Carga de datos
+      ↓
+Limpieza
+      ↓
+EDA
+      ↓
+Preprocesamiento
+      ↓
+Balanceo
+      ↓
+PCA
+      ↓
+Entrenamiento
+      ↓
+Validación
+      ↓
+Evaluación
+
+### 6.1. Carga y preparación de los datos
+
+### 6.2. Análisis exploratorio (EDA) 📈
+distribución del target
+correlación
+matriz de correlación
+boxplots
+densidades
+PCA
+
+### 6.3. Preprocesamiento🧹
+- Eliminación de valores inconsistentes
+- Codificación One-Hot
+- Escalamiento
+- PCA
+- Train/Test Split
+
+### 6.4. Balanceo de clases ⚖
+Se evaluaron:
+- Sin balanceo
+- SMOTE
+- Cluster Centroids
+
+### 6.5. PCA
+
+### 6.6 Modelos implementados🤖
+|Modelo|Descripción|
+|------|-----------|
+|Logistic Regression | Modelo lineal|
+|Random Forest | Ensemble basado en árboles|
+|SVM | Clasificador mediante hiperplanos|
+
+### 6.7. Evaluación
+
+Accuracy
+Precision
+Recall
+F1-score
+ROC-AUC
+10. Mejor modelo🏆
+Mejor modelo: SVM + PCA + SMOTE
+ Modelos implementados 🤖
+
+## 7. Resultados 📈📊 :bar_chart: <a id="resultados"></a>
+
+- Comparación de modelos
+- Mejor modelo
+- Matriz de confusión
+- ROC
+- Importancia de variables
 
 El siguiente gráfico de barras presenta un resumen de los resultados obtenidos durante la fase de entrenamiento y validación, en la que todos los algoritmos fueron entrenados utilizando sus mejores hiperparámetros (es decir, aquellos que maximizan el **F1-score** para la clase positiva), empleando ambas técnicas propuestas para abordar el problema del desbalance de clases.
 
@@ -154,7 +234,7 @@ Todos los algoritmos mencionados anteriormente fueron entrenados y optimizados m
 Finalmente, en la siguiente tabla se comparan los resultados obtenidos por todos los clasificadores (utilizando su mejor configuración de hiperparámetros) tanto en el conjunto de validación como en el conjunto de prueba. Como puede observarse, las métricas obtenidas en el conjunto de prueba son muy similares a las alcanzadas durante la fase de validación.
 
 | Algorithm | Validation Accuracy | Validation F1-score | Test Accuracy | Test F1-score |
-| --- | --- | --- | --- | --- |
+| --------- | ------------------- | ------------------- | ------------- | ------------- |
 | LR + PCA | 0.75 | 0.45 | 0.73 | 0.44 |
 | LR + PCA + OS | 0.81 | 0.50 | 0.81 | 0.51 |
 | LR + PCA + US | 0.77 | 0.51 | 0.77 | 0.51 |
@@ -170,7 +250,7 @@ OS: Oversampling (SMOTE), US: Undersampling (Cluster Centroids)_
 
 _**Nota:** Las métricas obtenidas sobre el conjunto de prueba nunca deben utilizarse como información adicional para modificar el proceso de entrenamiento del modelo. Su único propósito es realizar una evaluación final e imparcial de su desempeño._
 
-## Conclusión <a id="6"></a>
+## 8. Conclusiones 💡<a id="conclusión"></a>
 
 En este estudio se analizaron e implementaron diferentes algoritmos de aprendizaje supervisado, describiendo sus fundamentos matemáticos y aplicándolos al conjunto de datos de la UCI para construir un modelo de clasificación capaz de predecir si un cliente de tarjeta de crédito incurrirá en morosidad durante el mes siguiente.
 
@@ -178,10 +258,12 @@ Los resultados muestran que el preprocesamiento de los datos mejora ligeramente 
 
 Asimismo, se combinaron técnicas de sobremuestreo (oversampling) y submuestreo (undersampling) con PCA para abordar el problema del desbalance de clases presente en el conjunto de datos. En general, las técnicas de sobremuestreo obtuvieron un desempeño ligeramente superior al del submuestreo, probablemente porque los modelos fueron entrenados con una mayor cantidad de observaciones. No obstante, todos los modelos implementados alcanzaron resultados comparables en términos de exactitud (accuracy).
 
-## Licencia
+## Referencias 📚
+
+## Licencia 📜
 Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENSE](/LICENSE) para más detalles.
 
-## Autor 👨‍💻
+## Autor 👨‍💻👤
 **Carlos Eduardo Torres García**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/carlo4-eduardo-torres-garcia/)
