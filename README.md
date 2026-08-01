@@ -197,49 +197,15 @@ import sys
 
 ### Flujo metodológico del proyecto
 
-
 ```mermaid
 flowchart LR
 
-A([Inicio]) --> B[Carga y preparar los datos]
+A([Inicio]) --> B[Carga y preparar<br/>los datos]
 B --> C[EDA]
 C --> D[Preprocesamiento]
 D --> E[Balanceo]
 E --> F[PCA]
 F --> G[Entrenamiento]
-G --> H[Evaluación]
-H --> I([Fin])
-```
-
-```mermaid
-flowchart LR
-
-A([Inicio]) --> B[Carga y preparar los datos]
-B --> C[EDA]
-C --> D[Preprocesamiento]
-
-D --> E
-
-subgraph Segunda_fila
-direction RL
-E[Balanceo] --> F[PCA] --> G[Entrenamiento]
-end
-
-G --> H[Evaluación]
-H --> I([Fin])
-```
-
-```mermaid
-flowchart LR
-
-A([Inicio]) --> B[Carga]
-B --> C[EDA]
-C --> D[Preprocesamiento]
-
-D -.-> E[Balanceo]
-E --> F[PCA]
-F --> G[Entrenamiento]
-
 G --> H[Evaluación]
 H --> I([Fin])
 ```
