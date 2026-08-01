@@ -183,11 +183,13 @@ Prediccion-de-Incumplimiento-de-Credito.ipynb
 ```
 
 2. Instalar las dependencias requeridas especificadas en el archivo `requirements.txt`.
-**Desde una terminal:**
+
+Desde una terminal:
 ```bash
 pip install -r requirements.txt
 ```
-**O desde una celda de Jupyter Notebook:**
+
+Desde una celda de Jupyter Notebook:
 ```python
 import sys
 !"{sys.executable}" -m pip install -r requirements.txt
