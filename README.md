@@ -38,7 +38,7 @@ Entre los algoritmos evaluados se encuentran Logistic Regression, Random Forest 
    - [7.1. Logistic Regression](#logistic-regression)
    - [7.2. K-Nearest Neighbors](#k-nearest-neighbors)
    - [7.3. Random Forest](#random-forest)
-   - [7.4. Support Vector Machine](#support-vector-machine)
+   - [7.4. Support Vector Machines (SVM)](#support-vector-machine)
    - [7.5. Gradient Boosting](#gradient-boosting)
    - [7.6. XGBoost](#xgboost)
 8. [**Resultados**](#resultados)
@@ -133,8 +133,6 @@ La escala utilizada para las variables `Historial de pagos`:
 </p>
 
 <p align="left">
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" width="45"/>
 <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Created_with_Matplotlib-logo.svg" width="45"/>
 <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" width="45"/>
 </p>
@@ -201,12 +199,12 @@ title: Flujo metodológico del proyecto
 flowchart TD
 
 A([Inicio]) --> B[Carga y preparación de los datos]
-B --> C[Análisis exploratorio (EDA)]
+B --> C[Análisis exploratorio de datos (EDA)]
 C --> D[Preprocesamiento]
 D --> E[Balanceo de clases]
-E --> F[PCA]
-F --> G[Entrenamiento]
-G --> H([Validación])
+E --> F[Reducción de dimensionalidad (PCA)]
+F --> G[Entrenamiento de modelos]
+G --> H[Validación y evaluación]
 H --> I([Fin])
 ```
 
@@ -256,7 +254,7 @@ Se evaluaron:
 
 ### 7.3. Random Forest 🌳 <a id="random-forest"></a>
 
-### 7.4. Support Vector Machine 📐 <a id="support-vector-machine"></a>
+### 7.4. Support Vector Machines (SVM) 📐 <a id="support-vector-machine"></a>
 
 ### 7.5. Gradient Boosting 🌱 <a id="gradient-boosting"></a>
 
@@ -341,7 +339,7 @@ Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENS
 
 [**⬆ Volver al inicio**] <a id="top"></a>
 
-{% comment %}  
+<!--
 ----------------------------------------------------------------------------
 🎯 Objetivos
 ----------------------------------------------------------------------------
@@ -364,6 +362,8 @@ Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENS
 ----------------------------------------------------------------------------
 🧹 Preprocesamiento
 ----------------------------------------------------------------------------
+{% endcomment %}
+
 🧹	Limpieza
 ⚖️	Balanceo
 🔄	Transformación
@@ -440,4 +440,4 @@ Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENS
 🎉	Versión final
 🏅	Logro
 ----------------------------------------------------------------------------
-{% endcomment %}
+-->
