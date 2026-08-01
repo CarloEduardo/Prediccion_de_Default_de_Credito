@@ -192,31 +192,30 @@ import sys
 
 ## 6. Metodología 🔄 <a id="metodologia"></a>
 
+### Flujo metodológico del proyecto
+
 ```mermaid
----
-title: Flujo metodológico del proyecto
----
 flowchart TD
 
-A([Inicio]) --> B[Carga y preparación de los datos]
-B --> C[Análisis exploratorio de datos (EDA)]
+A([Inicio]) --> B[Carga]
+B --> C[EDA]
 C --> D[Preprocesamiento]
-D --> E[Balanceo de clases]
-E --> F[Reducción de dimensionalidad (PCA)]
-F --> G[Entrenamiento de modelos]
-G --> H[Validación y evaluación]
+D --> E[Balanceo]
+E --> F[PCA]
+F --> G[Entrenamiento]
+G --> H[Evaluación]
 H --> I([Fin])
 ```
 
 ### 6.1. Carga y preparación de los datos 📄 <a id="carga-y-preparacion-de-los-datos"></a>
 
 ### 6.2. Análisis exploratorio (EDA) 🔍 <a id="eda"></a>
-distribución del target
-correlación
-matriz de correlación
-boxplots
-densidades
-PCA
+- distribución del target
+- correlación
+- matriz de correlación
+- boxplots
+- densidades
+- PCA
 
 ### 6.3. Preprocesamiento 🧹 <a id="preprocesamiento"></a>
 - Eliminación de valores inconsistentes
@@ -263,11 +262,11 @@ Se evaluaron:
 ## 8. Resultados 📊 <a id="resultados"></a>
 
 ### 8.1. Comparación de modelos ⚖️ <a id="comparacion-de-modelos"></a>
-Accuracy
-Precision
-Recall
-F1-score
-ROC-AUC
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
 
 ### 8.2. Evaluación del desempeño 📋<a id="evaluacion-del-desempeno"></a>
 
@@ -323,10 +322,10 @@ Los resultados muestran que el preprocesamiento de los datos mejora ligeramente 
 Asimismo, se combinaron técnicas de sobremuestreo (oversampling) y submuestreo (undersampling) con PCA para abordar el problema del desbalance de clases presente en el conjunto de datos. En general, las técnicas de sobremuestreo obtuvieron un desempeño ligeramente superior al del submuestreo, probablemente porque los modelos fueron entrenados con una mayor cantidad de observaciones. No obstante, todos los modelos implementados alcanzaron resultados comparables en términos de exactitud (accuracy).
 
 ## Referencias 📚
-UCI Repository
-Scikit-learn
-SMOTE paper
-PCA paper
+- UCI Repository
+- Scikit-learn
+- SMOTE paper
+- PCA paper
 
 ## Licencia 📜
 Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENSE](/LICENSE) para más detalles.
