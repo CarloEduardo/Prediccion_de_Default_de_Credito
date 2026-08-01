@@ -1,32 +1,63 @@
-# Predicción de Incumplimiento de Credito 💳
+
+# Predicción del Incumplimiento de Pago de Tarjetas de Crédito 💳
 
 ![Predicción de Incumplimiento de Credito](images/raw/portada-endeudamiento.png)
 
-## Descripción del Proyecto 📌🚀
+## Descripción del Proyecto 📌
 
 Este proyecto tiene como objetivo identificar los principales factores que influyen en el incumplimiento del pago de tarjetas de crédito y desarrollar un modelo predictivo capaz de estimar la probabilidad de que un cliente incurra en morosidad.
 
-Para ello, se emplean algoritmos de machine learning supervisado utilizando información demográfica, financiera e histórica de los clientes. Además de construir un modelo de predicción, el proyecto busca analizar la importancia de las variables que explican el riesgo de incumplimiento.
+Para ello, se emplean algoritmos de Machine Learning supervisado utilizando información demográfica, financiera e histórica de los clientes. Además de construir un modelo de predicción, el proyecto busca analizar la importancia de las variables que explican el riesgo de incumplimiento.
 
 Entre los algoritmos evaluados se encuentran Logistic Regression, Random Forest y Support Vector Machines(SVM), comparando su desempeño para seleccionar el modelo con mejores resultados en la clasificación de clientes morosos y no morosos.
 
 ## Contenido 📖
 
 1. [**Objetivos**](#objetivos)
+   - [1.1 Objetivo general](#objetivo-general)
+   - [1.2 Objetivos específicos](#objetivos-especificos)   
 2. [**Dataset**](#dataset)
 3. [**Variables**](#variables)
 4. [**Requisitos**](#requisitos)
+   - [4.1. Sistema](#sistema)
+   - [4.2. Herramientas](#herramientas)
+   - [4.3. Bibliotecas](#bibliotecas)
 5. [**Instalación y uso**](#instalacion-y-uso)
+   - [5.1. Clonar el repositorio](#clonar-el-repositorio)
+   - [5.2. Estructura](#estructura)
+   - [5.3. Ejecución del proyecto](#ejecucion-del-proyecto)
 6. [**Metodología**](#metodologia)
-7. [**Resultados**](#resultados)
-8. [**Conclusiones**](#conclusion)
+   - [6.1. Carga y preparación de los datos](#carga-y-preparacion-de-los-datos)
+   - [6.2. Análisis exploratorio (EDA)](#eda)
+   - [6.3. Preprocesamiento](#preprocesamiento)
+   - [6.4. Balanceo de clases](#balanceo-de-clases)
+   - [6.5. PCA](#pca)
+   - [6.6. Entrenamiento](#entrenamiento)
+   - [6.7. Validación](#validacion)
+7. [**Modelos implementados**](#modelos-implementados)
+   - [7.1. Logistic Regression](#logistic-regression)
+   - [7.2. K-Nearest Neighbors](#k-nearest-neighbors)
+   - [7.3. Random Forest](#random-forest)
+   - [7.4. Support Vector Machine](#support-vector-machine)
+   - [7.5. Gradient Boosting](#gradient-boosting)
+   - [7.6. XGBoost](#xgboost)
+8. [**Resultados**](#resultados)
+   - [8.1. Comparación de modelos](#comparacion-de-modelos)
+   - [8.2. Evaluación del desempeño](#evaluacion-del-desempeno)
+   - [8.3. Mejor modelo](#mejor-modelo)
+9. [**Conclusiones**](#conclusiones)
+10. [**Referencias**](#referencias)
+11. [**Licencia**](#licencia)
+12. [**Autor**](#autor)
+
+**Nota:** Todas las dependencias necesarias para ejecutar el proyecto se encuentran especificadas en el archivo `requirements.txt`.
 
 ## 1. Objetivos 🎯 <a id="objetivos"></a>
 
-### 1.1. Objetivo general
+### 1.1. Objetivo general <a id="objetivo-general"></a>
 Desarrollar un modelo de aprendizaje supervisado capaz de predecir el incumplimiento del pago de tarjetas de crédito.
 
-### 1.2. Objetivos específicos
+### 1.2. Objetivos específicos <a id="objetivos-especificos"></a>
 - Analizar el comportamiento de los clientes.
 - Identificar las variables más relevantes.
 - Comparar diferentes algoritmos.
@@ -39,10 +70,10 @@ Desarrollar un modelo de aprendizaje supervisado capaz de predecir el incumplimi
 - **Variables**: 24
 - **Variable objetivo**: default.payment.next.month
 
-## 3. Variables 📊 :floppy_disk:<a id="variables"></a>
+## 3. Variables  💾 <a id="variables"></a>
 
 | **Grupo de Variables** | **Nombre de la Variable** | **Descripción** | **Tipo de Dato** |
-|---------------------------|---------------------------|-----------------|------------------|
+|------------------------|---------------------------|-----------------|------------------|
 | Información personal del cliente | `LIMIT_BAL` | Monto de la línea de crédito otorgada (en dólares taiwaneses), incluyendo el crédito individual y el crédito suplementario familiar. | Numérico (entero) |
 | Información personal del cliente | `SEX` | Sexo del cliente (1 = Hombre, 2 = Mujer). | Categórico |
 | Información personal del cliente | `EDUCATION` | Nivel educativo (1 = Posgrado, 2 = Universidad, 3 = Secundaria, 4 = Otros). | Categórico |
@@ -77,29 +108,43 @@ La escala utilizada para las variables `Historial de pagos`:
 
 ## 4. Requisitos 🛠️ <a id='requisitos'></a>
 
-Para ejecutar este proyecto únicamente se requiere:
+### 4.1. Sistema 💻 <a id='sistema'></a>
+<p align="left">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="python" width="45" height="45"/>
+</p>
+- Python **3.10** o superior.
+- Sistema operativo: Windows, Linux o macOS.
+- Memoria RAM recomendada: **4 GB** o superior.
+
+### 4.2. Herramientas 🔧 <a id='herramientas'></a>
 <p align="left">
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="vscode" width="45" height="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original-wordmark.svg" alt="pandas" width="45" height="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="numpy" width="45" height="45"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="python" width="45" height="45"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" alt="jupyter" width="45" height="45"/>
 </p>
-
-- Github
 - Git
-- Python
-- Jupyter
-- Pandas
+- GitHub
+- Visual Studio Code
+- Jupyter Notebook
+
+### 4.3. Bibliotecas de Python 📦 <a id='bibliotecas'></a>
+<p align="left">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original-wordmark.svg" alt="pandas" width="45" height="45"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="numpy" width="45" height="45"/>
+</p>
+- pandas
 - NumPy
-- Scikit-learn
-- XGBoost
+- SciPy
+- scikit-learn
+- imbalanced-learn
 - Matplotlib
 - Seaborn
+- XGBoost
 
-## 5. Instalación y uso 🚀 <a id='instalación-y-uso'></a>
+> Todas las dependencias pueden instalarse mediante el archivo `requirements.txt`.
 
-### 5.1. Clonar el repositorio ⚙
+## 5. Instalación y uso 🚀 <a id='instalacion-y-uso'></a>
+
+### 5.1. Clonar el repositorio 📥 <a id='clonar-el-repositorio'></a>
 
 1. Abrir una terminal o línea de comandos Git Bash.
 
@@ -113,7 +158,7 @@ git clone https://github.com/CarloEduardo/06-Prediccion-de-Incumplimiento-de-Cre
 cd \E:\07. GitHub\06-Prediccion-de-Incumplimiento-de-Credito\
 ```
 
-### 5.2. Estructura 📁
+### 5.2. Estructura 📁 <a id='estructura'></a>
 ```text
 ├── data/
 │   ├── raw/
@@ -126,7 +171,7 @@ cd \E:\07. GitHub\06-Prediccion-de-Incumplimiento-de-Credito\
 └── README.md
 ```
 
-### 5.3. Uso :monocle_face:
+### 5.3. Ejecución del proyecto ▶️ <a id='ejecucion-del-proyecto'></a>
 
 1. Abrir el archivo 
 ```bash
@@ -139,30 +184,26 @@ import sys
 !"{sys.executable}" -m pip install pandas numpy scipy matplotlib seaborn scikit-learn imbalanced-learn pydotplus graphviz
 ```
 
+## 6. Metodología 🔄 <a id="metodologia"></a>
 
+```mermaid
+---
+title: Flujo metodológico del proyecto
+---
+flowchart TD
 
-## 6. Metodología 🔄 <a id="metodología"></a>
-Carga de datos
-      ↓
-Limpieza
-      ↓
-EDA
-      ↓
-Preprocesamiento
-      ↓
-Balanceo
-      ↓
-PCA
-      ↓
-Entrenamiento
-      ↓
-Validación
-      ↓
-Evaluación
+A([Inicio]) --> B[Análisis exploratorio (EDA)]
+B --> C[Preprocesamiento]
+C --> D[Balanceo de clases]
+D --> E[PCA]
+E --> F[Entrenamiento]
+F --> G[Validación]
+G --> H([Fin])
+```
 
-### 6.1. Carga y preparación de los datos
+### 6.1. Carga y preparación de los datos 📄 <a id="carga-y-preparacion-de-los-datos"></a>
 
-### 6.2. Análisis exploratorio (EDA) 📈
+### 6.2. Análisis exploratorio (EDA) 🔍 <a id="eda"></a>
 distribución del target
 correlación
 matriz de correlación
@@ -170,46 +211,58 @@ boxplots
 densidades
 PCA
 
-### 6.3. Preprocesamiento🧹
+### 6.3. Preprocesamiento 🧹 <a id="preprocesamiento"></a>
 - Eliminación de valores inconsistentes
 - Codificación One-Hot
 - Escalamiento
 - PCA
 - Train/Test Split
 
-### 6.4. Balanceo de clases ⚖
+### 6.4. Balanceo de clases ⚖ <a id="balanceo-de-clases"></a>
 Se evaluaron:
 - Sin balanceo
 - SMOTE
 - Cluster Centroids
 
-### 6.5. PCA
+### 6.5. PCA 🧩 <a id="pca"></a>
 
-### 6.6 Modelos implementados🤖
-|Modelo|Descripción|
-|------|-----------|
-|Logistic Regression | Modelo lineal|
-|Random Forest | Ensemble basado en árboles|
-|SVM | Clasificador mediante hiperplanos|
+### 6.6. Entrenamiento 🏋️ <a id="entrenamiento"></a>
 
-### 6.7. Evaluación
+### 6.7. Validación ✅ <a id="validacion"></a>
 
+### 7. Modelos implementados 🤖 <a id="modelos-implementados"></a>
+
+| Modelo | Descripción |
+|--------|-------------|
+| Logistic Regression | Modelo lineal de clasificación |
+| K-Nearest Neighbors | Clasificador basado en vecinos más cercanos |
+| Random Forest | Ensamble de árboles de decisión |
+| Support Vector Machine | Clasificador basado en hiperplanos |
+| Gradient Boosting | Ensamble secuencial de árboles de decisión |
+| XGBoost | Algoritmo de Gradient Boosting optimizado |
+
+### 7.1. Logistic Regression 📈 <a id="logistic-regression"></a>
+
+### 7.2. K-Nearest Neighbors 🎯<a id="k-nearest-neighbors"></a>
+
+### 7.3. Random Forest 🌳 <a id="random-forest"></a>
+
+### 7.4. Support Vector Machine ✂️ <a id="support-vector-machine"></a>
+
+### 7.5. Gradient Boosting 🚀 <a id="gradient-boosting"></a>
+
+### 7.6. XGBoost ⚡ <a id="xgboost"></a>
+
+## 8. Resultados 📊 <a id="resultados"></a>
+
+### 8.1. Comparación de modelos ⚖️ <a id="comparacion-de-modelos"></a>
 Accuracy
 Precision
 Recall
 F1-score
 ROC-AUC
-10. Mejor modelo🏆
-Mejor modelo: SVM + PCA + SMOTE
- Modelos implementados 🤖
 
-## 7. Resultados 📈📊 :bar_chart: <a id="resultados"></a>
-
-- Comparación de modelos
-- Mejor modelo
-- Matriz de confusión
-- ROC
-- Importancia de variables
+### 8.2. Evaluación del desempeño 📋<a id="evaluacion-del-desempeno"></a>
 
 El siguiente gráfico de barras presenta un resumen de los resultados obtenidos durante la fase de entrenamiento y validación, en la que todos los algoritmos fueron entrenados utilizando sus mejores hiperparámetros (es decir, aquellos que maximizan el **F1-score** para la clase positiva), empleando ambas técnicas propuestas para abordar el problema del desbalance de clases.
 
@@ -250,7 +303,11 @@ OS: Oversampling (SMOTE), US: Undersampling (Cluster Centroids)_
 
 _**Nota:** Las métricas obtenidas sobre el conjunto de prueba nunca deben utilizarse como información adicional para modificar el proceso de entrenamiento del modelo. Su único propósito es realizar una evaluación final e imparcial de su desempeño._
 
-## 8. Conclusiones 💡<a id="conclusión"></a>
+### 8.3. Mejor modelo 🏆 <a id="mejor-modelo"></a>
+Mejor modelo: SVM + PCA + SMOTE
+ Modelos implementados 
+
+## 9. Conclusiones 💡 <a id="conclusiones"></a>
 
 En este estudio se analizaron e implementaron diferentes algoritmos de aprendizaje supervisado, describiendo sus fundamentos matemáticos y aplicándolos al conjunto de datos de la UCI para construir un modelo de clasificación capaz de predecir si un cliente de tarjeta de crédito incurrirá en morosidad durante el mes siguiente.
 
@@ -259,14 +316,119 @@ Los resultados muestran que el preprocesamiento de los datos mejora ligeramente 
 Asimismo, se combinaron técnicas de sobremuestreo (oversampling) y submuestreo (undersampling) con PCA para abordar el problema del desbalance de clases presente en el conjunto de datos. En general, las técnicas de sobremuestreo obtuvieron un desempeño ligeramente superior al del submuestreo, probablemente porque los modelos fueron entrenados con una mayor cantidad de observaciones. No obstante, todos los modelos implementados alcanzaron resultados comparables en términos de exactitud (accuracy).
 
 ## Referencias 📚
+UCI Repository
+Scikit-learn
+SMOTE paper
+PCA paper
 
 ## Licencia 📜
 Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENSE](/LICENSE) para más detalles.
 
-## Autor 👨‍💻👤
+## Autor 👨‍💻
 **Carlos Eduardo Torres García**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/carlo4-eduardo-torres-garcia/)
 [![X Twitter](https://img.shields.io/badge/Twitter-000000?style=flat&logo=x&logoColor=white)](https://x.com/Carlo4_Eduardo)
 
-[**⬆ Volver al inicio**](#a)
+[**⬆ Volver al inicio**] <a id="top"></a>
+
+{% comment %}  
+----------------------------------------------------------------------------
+🎯 Objetivos
+----------------------------------------------------------------------------
+🎯	Objetivo general
+📌	Objetivos específicos
+✅ Objetivos cumplidos
+🚀	Meta del proyecto
+----------------------------------------------------------------------------
+📊 Datos
+----------------------------------------------------------------------------
+📂	Carga de datos
+📊	Variables
+📈	Tendencias
+📉	Descensos
+📋	Tablas
+🔍	Exploración
+🧮	Estadística
+🗃️ Base de datos
+💾	Almacenamiento
+----------------------------------------------------------------------------
+🧹 Preprocesamiento
+----------------------------------------------------------------------------
+🧹	Limpieza
+⚖️	Balanceo
+🔄	Transformación
+🧩	PCA
+🔀	Ingeniería de variables
+🛠️ Procesamiento
+----------------------------------------------------------------------------
+🤖 Machine Learning
+----------------------------------------------------------------------------
+🤖	Modelos
+🧠	IA
+🌳	Árboles
+🌲	Random Forest
+🎯	KNN
+📈	Logistic Regression
+✂️	SVM
+🚀	Gradient Boosting
+⚡	XGBoost
+----------------------------------------------------------------------------
+📈 Resultados
+----------------------------------------------------------------------------
+📊	Comparación
+🎯	Evaluación
+🏆	Mejor modelo
+✅	Validación
+📈	ROC
+📉	Curvas
+----------------------------------------------------------------------------
+⚙️ Instalación
+----------------------------------------------------------------------------
+🚀	Instalación
+📥	Clonar
+📁	Estructura
+▶️	Ejecutar
+⚙️	Configuración
+🛠️ Herramientas
+----------------------------------------------------------------------------
+💻 Software
+----------------------------------------------------------------------------
+💻	Sistema
+🖥️ Computadora
+⌨️	Terminal
+🐍	Python
+📚	Librerías
+🔧	Dependencias
+----------------------------------------------------------------------------
+📚 Documentación
+----------------------------------------------------------------------------
+📚	Referencias
+📖	Manual
+📝	README
+🔗	Enlaces
+----------------------------------------------------------------------------
+👤 Autor
+----------------------------------------------------------------------------
+👨‍💻	Autor
+👩‍💻	Autora
+🌐	Página web
+💼	LinkedIn
+📧	Correo
+----------------------------------------------------------------------------
+📜 Licencia
+----------------------------------------------------------------------------
+📜	Licencia
+⚖️	Legal
+🔒	Privacidad
+----------------------------------------------------------------------------
+⭐ GitHub
+----------------------------------------------------------------------------
+⭐ Destacar
+❤️	Favorito
+🔥	Popular
+🚀	Proyecto destacado
+🎉	Versión final
+🏅	Logro
+----------------------------------------------------------------------------
+{% endcomment %}
