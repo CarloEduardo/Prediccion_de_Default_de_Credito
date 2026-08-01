@@ -1,4 +1,3 @@
-
 # Predicción del Incumplimiento de Pago de Tarjetas de Crédito 💳
 
 ![Predicción de Incumplimiento de Credito](images/raw/portada-endeudamiento.png)
@@ -25,32 +24,33 @@ Entre los algoritmos evaluados se encuentran Logistic Regression, Random Forest 
 5. [**Instalación y uso**](#instalacion-y-uso)
    - [5.1. Clonar el repositorio](#clonar-el-repositorio)
    - [5.2. Estructura](#estructura)
-   - [5.3. Ejecución del proyecto](#ejecucion-del-proyecto)
+   - [5.3. Cómo ejecutar el proyecto](#como-ejecutar-el-proyecto)
 6. [**Metodología**](#metodologia)
-   - [6.1. Carga y preparación de los datos](#carga-y-preparacion-de-los-datos)
+   - [6.1. Carga y preparar los datos](#carga-y-preparar-los-datos)
    - [6.2. Análisis exploratorio (EDA)](#eda)
    - [6.3. Preprocesamiento](#preprocesamiento)
    - [6.4. Balanceo de clases](#balanceo-de-clases)
    - [6.5. PCA](#pca)
    - [6.6. Entrenamiento](#entrenamiento)
    - [6.7. Validación](#validacion)
-7. [**Modelos implementados**](#modelos-implementados)
+7. [**Modelos de Machine Learning**](#modelos-de-machine-learning)
    - [7.1. Logistic Regression](#logistic-regression)
    - [7.2. K-Nearest Neighbors](#k-nearest-neighbors)
    - [7.3. Random Forest](#random-forest)
-   - [7.4. Support Vector Machines (SVM)](#support-vector-machine)
+   - [7.4. Support Vector Machine (SVM)](#support-vector-machine)
    - [7.5. Gradient Boosting](#gradient-boosting)
    - [7.6. XGBoost](#xgboost)
 8. [**Resultados**](#resultados)
-   - [8.1. Comparación de modelos](#comparacion-de-modelos)
-   - [8.2. Evaluación del desempeño](#evaluacion-del-desempeno)
+   - [8.1. Métricas de evaluación](#metricas-de-evaluacion)
+   - [8.2. Comparación de modelos](#comparacion-de-modelos)
    - [8.3. Mejor modelo](#mejor-modelo)
 9. [**Conclusiones**](#conclusiones)
+
+<!--
 10. [**Referencias**](#referencias)
 11. [**Licencia**](#licencia)
 12. [**Autor**](#autor)
-
-**Nota:** Todas las dependencias necesarias para ejecutar el proyecto se encuentran especificadas en el archivo `requirements.txt`.
+-->
 
 ## 1. Objetivos 🎯 <a id="objetivos"></a>
 
@@ -67,10 +67,12 @@ Desarrollar un modelo de aprendizaje supervisado capaz de predecir el incumplimi
 ## 2. Dataset 📂 <a id="dataset"></a>
 - **Fuente**: UCI Machine Learning Repository
 - **Observaciones**: 30,000
-- **Variables**: 24
+- **Variables predictoras**: 23
 - **Variable objetivo**: default.payment.next.month
 
 ## 3. Variables 💾 <a id="variables"></a>
+
+El conjunto de datos contiene 23 variables predictoras agrupadas en cuatro categorías: información personal del cliente, historial de pagos, estado de cuenta mensual y pagos realizados.
 
 | **Grupo de Variables** | **Nombre de la Variable** | **Descripción** | **Tipo de Dato** |
 |------------------------|---------------------------|-----------------|------------------|
@@ -126,17 +128,13 @@ La escala utilizada para las variables `Historial de pagos`:
 - Visual Studio Code
 - Jupyter Notebook
 
-### 4.3. Bibliotecas de Python 📦 <a id='bibliotecas'></a>
+### 4.3. Bibliotecas 📦 <a id='bibliotecas'></a>
 <p align="left">
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original-wordmark.svg" alt="pandas" width="45" height="45"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="numpy" width="45" height="45"/>
-</p>
-
-<p align="left">
 <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Created_with_Matplotlib-logo.svg" width="45"/>
 <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" width="45"/>
 </p>
-
 - pandas
 - NumPy
 - SciPy
@@ -146,7 +144,7 @@ La escala utilizada para las variables `Historial de pagos`:
 - Seaborn
 - XGBoost
 
-> Todas las dependencias pueden instalarse mediante el archivo `requirements.txt`.
+> Instale Las bibliotecas o paquetes requeridos especificados en el archivo `requirements.txt`. para que puedan importarse correctamente en el script y el cuaderno de Python (.ipynb) sin inconvenientes.
 
 ## 5. Instalación y uso 🚀 <a id='instalacion-y-uso'></a>
 
@@ -177,17 +175,22 @@ cd \E:\07. GitHub\06-Prediccion-de-Incumplimiento-de-Credito\
 └── README.md
 ```
 
-### 5.3. Ejecución del proyecto ▶️ <a id='ejecucion-del-proyecto'></a>
+### 5.3. Cómo ejecutar el proyecto ▶️ <a id='como-ejecutar-el-proyecto'></a>
 
 1. Abrir el archivo 
 ```bash
 Prediccion-de-Incumplimiento-de-Credito.ipynb
 ```
 
-2. Instalar las bibliotecas requeridas. Estas se encuentran especificadas en el archivo `requirements.txt`.
+2. Instalar las dependencias requeridas especificadas en el archivo `requirements.txt`.
+**Desde una terminal:**
+```bash
+pip install -r requirements.txt
+```
+**O desde una celda de Jupyter Notebook:**
 ```python
 import sys
-!"{sys.executable}" -m pip install pandas numpy scipy matplotlib seaborn scikit-learn imbalanced-learn pydotplus graphviz
+!"{sys.executable}" -m pip install -r requirements.txt
 ```
 
 ## 6. Metodología 🔄 <a id="metodologia"></a>
@@ -197,7 +200,7 @@ import sys
 ```mermaid
 flowchart TD
 
-A([Inicio]) --> B[Carga]
+A([Inicio]) --> B[Carga y preparar los datos]
 B --> C[EDA]
 C --> D[Preprocesamiento]
 D --> E[Balanceo]
@@ -207,7 +210,45 @@ G --> H[Evaluación]
 H --> I([Fin])
 ```
 
-### 6.1. Carga y preparación de los datos 📄 <a id="carga-y-preparacion-de-los-datos"></a>
+```mermaid
+flowchart LR
+
+A([Inicio]) --> B[Carga y preparar los datos]
+B --> C[EDA]
+C --> D[Preprocesamiento]
+D --> E[Balanceo]
+E --> F[PCA]
+F --> G[Entrenamiento]
+G --> H[Evaluación]
+H --> I([Fin])
+```
+
+```mermaid
+flowchart LR
+
+A([Inicio]) --> B[Carga y preparar los datos]
+B --> C[EDA]
+C --> D[Preprocesamiento]
+
+D --> E
+
+subgraph Segunda_fila
+direction RL
+E[Balanceo] --> F[PCA] --> G[Entrenamiento]
+end
+
+G --> H[Evaluación]
+H --> I([Fin])
+```
+
+### 6.1. Carga y preparar los datos 📄 <a id="carga-y-preparar-los-datos"></a>
+Aquí explica:
+
+lectura del dataset;
+eliminación de variables innecesarias;
+revisión de tipos de datos;
+tratamiento de valores faltantes;
+definición de variable objetivo.
 
 ### 6.2. Análisis exploratorio (EDA) 🔍 <a id="eda"></a>
 - distribución del target
@@ -217,6 +258,16 @@ H --> I([Fin])
 - densidades
 - PCA
 
+Durante el análisis exploratorio se evaluó:
+
+• distribución de la variable objetivo;
+• correlación entre variables;
+• distribución de variables numéricas;
+• boxplots;
+• análisis de densidad;
+• comportamiento de los estados de pago.
+
+
 ### 6.3. Preprocesamiento 🧹 <a id="preprocesamiento"></a>
 - Eliminación de valores inconsistentes
 - Codificación One-Hot
@@ -224,19 +275,50 @@ H --> I([Fin])
 - PCA
 - Train/Test Split
 
+
+Aquí debería explicarse:
+
+One-Hot Encoding.
+Escalamiento.
+Train/Test Split.
+Normalización.
+
+No coloques PCA aquí.
+
+
 ### 6.4. Balanceo de clases ⚖ <a id="balanceo-de-clases"></a>
-Se evaluaron:
-- Sin balanceo
-- SMOTE
-- Cluster Centroids
+Aquí sí puedes explicar:
+
+¿Por qué había desbalance?
+¿Qué técnicas comparaste?
 
 ### 6.5. PCA 🧩 <a id="pca"></a>
+Aquí explica:
+
+por qué se utilizó;
+porcentaje de varianza explicada;
+número de componentes retenidos.
 
 ### 6.6. Entrenamiento 🏋️ <a id="entrenamiento"></a>
+Train/Test Split
 
+GridSearchCV
+
+Validación cruzada
+
+Optimización de hiperparámetros
 ### 6.7. Validación ✅ <a id="validacion"></a>
+Aquí explica:
 
-## 7. Modelos implementados 🤖 <a id="modelos-implementados"></a>
+F1-score
+Accuracy
+Precision
+Recall
+ROC-AUC
+
+y por qué elegiste F1-score como métrica principal.
+
+## 7. Modelos de Machine Learning 🤖 <a id="modelos-de-machine-learning"></a>
 
 | Modelo | Descripción |
 |--------|-------------|
@@ -253,7 +335,7 @@ Se evaluaron:
 
 ### 7.3. Random Forest 🌳 <a id="random-forest"></a>
 
-### 7.4. Support Vector Machines (SVM) 📐 <a id="support-vector-machine"></a>
+### 7.4. Support Vector Machine (SVM) 📐 <a id="support-vector-machine"></a>
 
 ### 7.5. Gradient Boosting 🌱 <a id="gradient-boosting"></a>
 
@@ -261,14 +343,20 @@ Se evaluaron:
 
 ## 8. Resultados 📊 <a id="resultados"></a>
 
-### 8.1. Comparación de modelos ⚖️ <a id="comparacion-de-modelos"></a>
+### 8.1. Métricas de evaluación 📋<a id="metricas-de-evaluacion"></a>
 - Accuracy
 - Precision
 - Recall
 - F1-score
 - ROC-AUC
 
-### 8.2. Evaluación del desempeño 📋<a id="evaluacion-del-desempeno"></a>
+### 8.2. Comparación de modelos ⚖️ <a id="comparacion-de-modelos"></a>
+Solo falta:
+
+matriz de resultados;
+gráfico;
+interpretación.
+
 
 El siguiente gráfico de barras presenta un resumen de los resultados obtenidos durante la fase de entrenamiento y validación, en la que todos los algoritmos fueron entrenados utilizando sus mejores hiperparámetros (es decir, aquellos que maximizan el **F1-score** para la clase positiva), empleando ambas técnicas propuestas para abordar el problema del desbalance de clases.
 
@@ -310,8 +398,14 @@ OS: Oversampling (SMOTE), US: Undersampling (Cluster Centroids)_
 _**Nota:** Las métricas obtenidas sobre el conjunto de prueba nunca deben utilizarse como información adicional para modificar el proceso de entrenamiento del modelo. Su único propósito es realizar una evaluación final e imparcial de su desempeño._
 
 ### 8.3. Mejor modelo 🏆 <a id="mejor-modelo"></a>
-Mejor modelo: SVM + PCA + SMOTE
- Modelos implementados 
+Aquí debes escribir algo como:
+
+El mejor desempeño fue obtenido por SVM + PCA + SMOTE.
+Accuracy:
+F1-score:
+Recall:
+Precision:
+ROC-AUC:
 
 ## 9. Conclusiones 💡 <a id="conclusiones"></a>
 
@@ -336,7 +430,7 @@ Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENS
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/carlo4-eduardo-torres-garcia/)
 [![X Twitter](https://img.shields.io/badge/Twitter-000000?style=flat&logo=x&logoColor=white)](https://x.com/Carlo4_Eduardo)
 
-[**⬆ Volver al inicio**] <a id="top"></a>
+[**⬆ Volver al inicio**](#a)
 
 <!--
 ----------------------------------------------------------------------------
@@ -361,8 +455,6 @@ Este proyecto está licenciado bajo la Licencia MIT. Consulta el archivo [LICENS
 ----------------------------------------------------------------------------
 🧹 Preprocesamiento
 ----------------------------------------------------------------------------
-{% endcomment %}
-
 🧹	Limpieza
 ⚖️	Balanceo
 🔄	Transformación
