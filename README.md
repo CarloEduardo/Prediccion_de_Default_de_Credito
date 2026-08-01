@@ -70,7 +70,7 @@ Desarrollar un modelo de aprendizaje supervisado capaz de predecir el incumplimi
 - **Variables**: 24
 - **Variable objetivo**: default.payment.next.month
 
-## 3. Variables  💾 <a id="variables"></a>
+## 3. Variables 💾 <a id="variables"></a>
 
 | **Grupo de Variables** | **Nombre de la Variable** | **Descripción** | **Tipo de Dato** |
 |------------------------|---------------------------|-----------------|------------------|
@@ -131,6 +131,14 @@ La escala utilizada para las variables `Historial de pagos`:
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original-wordmark.svg" alt="pandas" width="45" height="45"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" alt="numpy" width="45" height="45"/>
 </p>
+
+<p align="left">
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" width="45"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" width="45"/>
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Created_with_Matplotlib-logo.svg" width="45"/>
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" width="45"/>
+</p>
+
 - pandas
 - NumPy
 - SciPy
@@ -192,13 +200,14 @@ title: Flujo metodológico del proyecto
 ---
 flowchart TD
 
-A([Inicio]) --> B[Análisis exploratorio (EDA)]
-B --> C[Preprocesamiento]
-C --> D[Balanceo de clases]
-D --> E[PCA]
-E --> F[Entrenamiento]
-F --> G[Validación]
-G --> H([Fin])
+A([Inicio]) --> B[Carga y preparación de los datos]
+B --> C[Análisis exploratorio (EDA)]
+C --> D[Preprocesamiento]
+D --> E[Balanceo de clases]
+E --> F[PCA]
+F --> G[Entrenamiento]
+G --> H([Validación])
+H --> I([Fin])
 ```
 
 ### 6.1. Carga y preparación de los datos 📄 <a id="carga-y-preparacion-de-los-datos"></a>
@@ -230,7 +239,7 @@ Se evaluaron:
 
 ### 6.7. Validación ✅ <a id="validacion"></a>
 
-### 7. Modelos implementados 🤖 <a id="modelos-implementados"></a>
+## 7. Modelos implementados 🤖 <a id="modelos-implementados"></a>
 
 | Modelo | Descripción |
 |--------|-------------|
@@ -243,13 +252,13 @@ Se evaluaron:
 
 ### 7.1. Logistic Regression 📈 <a id="logistic-regression"></a>
 
-### 7.2. K-Nearest Neighbors 🎯<a id="k-nearest-neighbors"></a>
+### 7.2. K-Nearest Neighbors 👥 <a id="k-nearest-neighbors"></a>
 
 ### 7.3. Random Forest 🌳 <a id="random-forest"></a>
 
-### 7.4. Support Vector Machine ✂️ <a id="support-vector-machine"></a>
+### 7.4. Support Vector Machine 📐 <a id="support-vector-machine"></a>
 
-### 7.5. Gradient Boosting 🚀 <a id="gradient-boosting"></a>
+### 7.5. Gradient Boosting 🌱 <a id="gradient-boosting"></a>
 
 ### 7.6. XGBoost ⚡ <a id="xgboost"></a>
 
