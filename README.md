@@ -11,46 +11,40 @@ Para ello, se emplean algoritmos de Machine Learning supervisado utilizando info
 Entre los algoritmos evaluados se encuentran Logistic Regression, Random Forest y Support Vector Machines(SVM), comparando su desempeño para seleccionar el modelo con mejores resultados en la clasificación de clientes morosos y no morosos.
 
 ## Contenido 📖
-
-1. [**Objetivos**](#objetivos)
-   - [1.1 Objetivo general](#objetivo-general)
-   - [1.2 Objetivos específicos](#objetivos-especificos)   
-2. [**Dataset**](#dataset)
-3. [**Variables**](#variables)
-4. [**Requisitos**](#requisitos)
-   - [4.1. Sistema](#sistema)
-   - [4.2. Herramientas](#herramientas)
-   - [4.3. Bibliotecas](#bibliotecas)
-5. [**Instalación y uso**](#instalacion-y-uso)
-   - [5.1. Clonar el repositorio](#clonar-el-repositorio)
-   - [5.2. Estructura](#estructura)
-   - [5.3. Cómo ejecutar el proyecto](#como-ejecutar-el-proyecto)
-6. [**Metodología**](#metodologia)
-   - [6.1. Carga y preparar los datos](#carga-y-preparar-los-datos)
-   - [6.2. Análisis exploratorio (EDA)](#eda)
-   - [6.3. Preprocesamiento](#preprocesamiento)
-   - [6.4. Balanceo de clases](#balanceo-de-clases)
-   - [6.5. PCA](#pca)
-   - [6.6. Entrenamiento](#entrenamiento)
-   - [6.7. Validación](#validacion)
-7. [**Modelos de Machine Learning**](#modelos-de-machine-learning)
-   - [7.1. Logistic Regression](#logistic-regression)
-   - [7.2. K-Nearest Neighbors](#k-nearest-neighbors)
-   - [7.3. Random Forest](#random-forest)
-   - [7.4. Support Vector Machine (SVM)](#support-vector-machine)
-   - [7.5. Gradient Boosting](#gradient-boosting)
-   - [7.6. XGBoost](#xgboost)
-8. [**Resultados**](#resultados)
-   - [8.1. Métricas de evaluación](#metricas-de-evaluacion)
-   - [8.2. Comparación de modelos](#comparacion-de-modelos)
-   - [8.3. Mejor modelo](#mejor-modelo)
-9. [**Conclusiones**](#conclusiones)
-
-<!--
-10. [**Referencias**](#referencias)
-11. [**Licencia**](#licencia)
-12. [**Autor**](#autor)
--->
+1. [Objetivos](#objetivos)
+   1.1 [Objetivo general](#objetivo-general)
+   1.2 [Objetivos específicos](#objetivos-especificos)   
+2. [Dataset](#dataset)
+3. [Variables](#variables)
+4. [Requisitos](#requisitos)
+   4.1 [Sistema](#sistema)
+   4.2 [Herramientas](#herramientas)
+   4.3 [Bibliotecas](#bibliotecas)
+5. [Instalación y uso](#instalacion-y-uso)
+   5.1- [Clonar el repositorio](#clonar-el-repositorio)
+   5.2- [Estructura](#estructura)
+   5.3- [Cómo ejecutar el proyecto](#como-ejecutar-el-proyecto)
+6. [Metodología](#metodologia)
+   6.1 [Carga y preparar los datos](#carga-y-preparar-los-datos)
+   6.2 [Análisis exploratorio (EDA)](#eda)
+   6.3 [Preprocesamiento](#preprocesamiento)
+   6.4 [Reducción de la dimensionalidad](#reduccion-de-la-dimensionalidad)
+   6.5 [Tratamiento del desbalance](#tratamiento-del-desbalance)
+   6.6 [Entrenamiento](#entrenamiento)
+   6.7 [Validación](#validacion)
+7. [Modelos de Machine Learning](#modelos-de-machine-learning)
+   7.1 [Logistic Regression](#logistic-regression)
+   7.2 [K-Nearest Neighbors](#k-nearest-neighbors)
+   7.3 [Decision Trees](decision-trees)
+   7.4 [Random Forest](#random-forest)
+   7.5 [Support Vector Machine (SVM)](#support-vector-machine)
+   7.6 [Gradient Boosting](#gradient-boosting)
+   7.7 [XGBoost](#xgboost)
+8. [Resultados](#resultados)
+   8.1 [Métricas de evaluación](#metricas-de-evaluacion)
+   8.2 [Comparación de modelos](#comparacion-de-modelos)
+   8.3 [Mejor modelo](#mejor-modelo)
+9. [Conclusiones](#conclusiones)
 
 ## 1. Objetivos 🎯 <a id="objetivos"></a>
 
@@ -205,129 +199,122 @@ flowchart LR
 A([Inicio]) --> B[Carga y preparar<br/>los datos]
 B --> C[EDA]
 C --> D[Preprocesamiento]
-D --> E[Balanceo]
-E --> F[PCA]
+D --> E[PCA]
+E --> F[Balanceo]
 F --> G[Entrenamiento]
 G --> H[Evaluación]
 H --> I([Fin])
 ```
 
 ### 6.1. Carga y preparar los datos 📄 <a id="carga-y-preparar-los-datos"></a>
-Aquí explica:
-
-lectura del dataset;
-eliminación de variables innecesarias;
-revisión de tipos de datos;
-tratamiento de valores faltantes;
-definición de variable objetivo.
+- Carga y revisión de la estructura del conjunto de datos.
+- Renombrado de variables y verificación de valores faltantes.
+- Recodificación de los estados de pago (PAY_1–PAY_6).
+- Eliminación de categorías no válidas o no documentadas en `EDUCATION` y `MARRIAGE`.
+- Obtención de un conjunto final de 29 601 observaciones.
 
 ### 6.2. Análisis exploratorio (EDA) 🔍 <a id="eda"></a>
-- distribución del target
-- correlación
-- matriz de correlación
-- boxplots
-- densidades
-- PCA
-
-Durante el análisis exploratorio se evaluó:
-
-• distribución de la variable objetivo;
-• correlación entre variables;
-• distribución de variables numéricas;
-• boxplots;
-• análisis de densidad;
-• comportamiento de los estados de pago.
-
+- Análisis univariado, bivariado y multivariado de las variables.
+- Evaluación de la distribución de la variable objetivo `DEFAULT`.
+- Identificación de valores atípicos y análisis de distribuciones.
+- Evaluación de correlaciones mediante el coeficiente de Pearson.
+- Evaluación de normalidad mediante QQ-plots y la prueba K² de D'Agostino.
+- Análisis de dependencia mediante Información Mutua (Mutual Information).
 
 ### 6.3. Preprocesamiento 🧹 <a id="preprocesamiento"></a>
-- Eliminación de valores inconsistentes
-- Codificación One-Hot
-- Escalamiento
-- PCA
-- Train/Test Split
+- Transformación de variables categóricas para su uso en los modelos.
+- Normalización mediante `MinMaxScaler`.
+- Estandarización mediante `StandardScaler`.
+- Preparación y partición de los datos en conjuntos de entrenamiento y prueba.
 
+### 6.4. Reducción de la dimensionalidad 🧩 <a id="reduccion-de-la-dimensionalidad)"></a>
+- Aplicación del Análisis de Componentes Principales (PCA).
+- Evaluación de la varianza explicada individual y acumulada.
+- Selección de los componentes principales para conservar la mayor parte de la información.
 
-Aquí debería explicarse:
-
-One-Hot Encoding.
-Escalamiento.
-Train/Test Split.
-Normalización.
-
-No coloques PCA aquí.
-
-
-### 6.4. Balanceo de clases ⚖ <a id="balanceo-de-clases"></a>
-Aquí sí puedes explicar:
-
-¿Por qué había desbalance?
-¿Qué técnicas comparaste?
-
-### 6.5. PCA 🧩 <a id="pca"></a>
-Aquí explica:
-
-por qué se utilizó;
-porcentaje de varianza explicada;
-número de componentes retenidos.
+### 6.5. Tratamiento del desbalance ⚖ <a id="tratamiento-del-desbalance"></a>
+- Evaluación del desbalance de clases de la variable objetivo `DEFAULT`.
+- Aplicación de técnicas de sobremuestreo: `SMOTE` y `KMeansSMOTE`.
+- Aplicación de submuestreo mediante `ClusterCentroids`.
+- Comparación de modelos con datos originales, PCA y diferentes estrategias de balanceo.
 
 ### 6.6. Entrenamiento 🏋️ <a id="entrenamiento"></a>
-Train/Test Split
+- Entrenamiento y comparación de diferentes algoritmos de clasificación.
+- Optimización de hiperparámetros mediante `GridSearchCV`.
+- Entrenamiento bajo diferentes escenarios de preprocesamiento y balanceo.
 
-GridSearchCV
-
-Validación cruzada
-
-Optimización de hiperparámetros
 ### 6.7. Validación ✅ <a id="validacion"></a>
-Aquí explica:
-
-F1-score
-Accuracy
-Precision
-Recall
-ROC-AUC
-
-y por qué elegiste F1-score como métrica principal.
+- Validación cruzada mediante K-Fold.
+- Selección de la mejor configuración utilizando el `F1-score`.
+- Evaluación sobre el conjunto de prueba mediante Accuracy, Recall, Precision, F1-score y AUC.
+- Comparación del desempeño de los modelos para seleccionar la mejor alternativa.
 
 ## 7. Modelos de Machine Learning 🤖 <a id="modelos-de-machine-learning"></a>
 
 | Modelo | Descripción |
 |--------|-------------|
-| Logistic Regression | Modelo lineal de clasificación |
-| K-Nearest Neighbors | Clasificador basado en vecinos más cercanos |
-| Random Forest | Ensamble de árboles de decisión |
-| Support Vector Machine | Clasificador basado en hiperplanos |
-| Gradient Boosting | Ensamble secuencial de árboles de decisión |
-| XGBoost | Algoritmo de Gradient Boosting optimizado |
+| Logistic Regression | Modelo lineal de clasificación probabilística |
+| K-Nearest Neighbors | Clasificador basado en los vecinos más cercanos |
+| Decision Tree | Clasificador basado en reglas y particiones jerárquicas |
+| Random Forest | Ensamble de múltiples árboles de decisión |
+| Support Vector Machine | Clasificador basado en la construcción de un hiperplano óptimo |
+| Gradient Boosting | Ensamble secuencial de árboles que corrige los errores de modelos anteriores |
+| XGBoost | Implementación optimizada de Gradient Boosting |
 
 ### 7.1. Logistic Regression 📈 <a id="logistic-regression"></a>
 
 ### 7.2. K-Nearest Neighbors 👥 <a id="k-nearest-neighbors"></a>
 
-### 7.3. Random Forest 🌳 <a id="random-forest"></a>
+### 7.3. Decision Trees 👥 <a id="decision-trees"></a>
 
-### 7.4. Support Vector Machine (SVM) 📐 <a id="support-vector-machine"></a>
+### 7.4. Random Forest 🌳 <a id="random-forest"></a>
 
-### 7.5. Gradient Boosting 🌱 <a id="gradient-boosting"></a>
+### 7.5. Support Vector Machine (SVM) 📐 <a id="support-vector-machine"></a>
 
-### 7.6. XGBoost ⚡ <a id="xgboost"></a>
+### 7.6. Gradient Boosting 🌱 <a id="gradient-boosting"></a>
+
+### 7.7. XGBoost ⚡ <a id="xgboost"></a>
 
 ## 8. Resultados 📊 <a id="resultados"></a>
 
 ### 8.1. Métricas de evaluación 📋<a id="metricas-de-evaluacion"></a>
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
+
+Las métricas de evaluación de clasificación comparan la clase real de cada observación con la predicción realizada por el clasificador. Para ilustrar la correspondencia entre las predicciones binarias y la distribución real, puede construirse una **matriz de confusión**.
+
+<figure style="text-align: center;">
+    <img src="images/raw/Matriz_consudion.jpg" alt="Matriz de confusión" style="width:40em;">
+    <figcaption style="font-size:0.8em;"> Matriz de confusión </figcaption>
+</figure>
+
+La siguiente terminología se utiliza habitualmente para referirse a los valores contenidos en una matriz de confusión:
+
+- **Verdadero positivo (TP):** corresponde al número de ejemplos positivos correctamente predichos por el modelo de clasificación.
+- **Falso negativo (FN):** corresponde al número de ejemplos positivos predichos incorrectamente como negativos por el modelo de clasificación.
+- **Falso positivo (FP):** corresponde al número de ejemplos negativos predichos incorrectamente como positivos por el modelo de clasificación.
+- **Verdadero negativo (TN):** corresponde al número de ejemplos negativos correctamente predichos por el modelo de clasificación.
+
+La **accuracy** predictiva es la medida de rendimiento generalmente asociada con los algoritmos de aprendizaje automático y se define como:
+
+$$ \text{Accuracy} = \frac{TP+TN}{TP+FP+TN+FN} $$
+
+Dado que la medida de accuracy considera que todas las clases tienen la misma importancia, puede no ser adecuada para analizar conjuntos de datos desbalanceados, en los cuales la clase poco frecuente se considera más relevante que la clase mayoritaria.
+
+La **precisión** y el **recall** son dos métricas específicas por clase ampliamente utilizadas en aplicaciones donde la detección correcta de una de las clases se considera más importante que la detección de la otra.
+
+$$ \text{Precisión, }p = \frac{TP}{TP+FP} $$
+
+$$ \text{Recall, }r = \frac{TP}{TP+FN} $$
+
+- La precisión indica cuántas de las predicciones positivas son correctas. Cuanto mayor sea la precisión, menor será el número de errores de falsos positivos cometidos por el clasificador.
+- El recall mide cuántas observaciones positivas son clasificadas correctamente como tales. Los clasificadores con un recall elevado presentan muy pocos ejemplos positivos clasificados erróneamente como pertenecientes a la clase negativa.
+
+Construir un modelo que maximice simultáneamente la precisión y el recall constituye uno de los principales desafíos de los algoritmos de clasificación. Por ello, estas dos métricas suelen resumirse mediante otra medida conocida como **F1-score**.
+
+$$ \text{F1-score}=\frac{2}{\frac{1}{r}+\frac{1}{p}}=\frac{2rp}{r+p} $$
+
+En principio, el F1-score representa una media armónica entre el recall y la precisión, y tiende a aproximarse al menor de ambos valores. Por lo tanto, un valor elevado garantiza que tanto la precisión como el recall sean razonablemente altos.
 
 ### 8.2. Comparación de modelos ⚖️ <a id="comparacion-de-modelos"></a>
-Solo falta:
-
-matriz de resultados;
-gráfico;
-interpretación.
-
 
 El siguiente gráfico de barras presenta un resumen de los resultados obtenidos durante la fase de entrenamiento y validación, en la que todos los algoritmos fueron entrenados utilizando sus mejores hiperparámetros (es decir, aquellos que maximizan el **F1-score** para la clase positiva), empleando ambas técnicas propuestas para abordar el problema del desbalance de clases.
 
@@ -377,7 +364,8 @@ F1-score:
 Recall:
 Precision:
 ROC-AUC:
-
+<!--
+-->
 ## 9. Conclusiones 💡 <a id="conclusiones"></a>
 
 En este estudio se analizaron e implementaron diferentes algoritmos de aprendizaje supervisado, describiendo sus fundamentos matemáticos y aplicándolos al conjunto de datos de la UCI para construir un modelo de clasificación capaz de predecir si un cliente de tarjeta de crédito incurrirá en morosidad durante el mes siguiente.
