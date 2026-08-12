@@ -11,40 +11,40 @@ Para ello, se emplean algoritmos de Machine Learning supervisado utilizando info
 Entre los algoritmos evaluados se encuentran Logistic Regression, Random Forest y Support Vector Machines(SVM), comparando su desempeño para seleccionar el modelo con mejores resultados en la clasificación de clientes morosos y no morosos.
 
 ## Contenido 📖
-1. [Objetivos](#objetivos)
-   1.1 [Objetivo general](#objetivo-general)
-   1.2 [Objetivos específicos](#objetivos-especificos)   
-2. [Dataset](#dataset)
-3. [Variables](#variables)
-4. [Requisitos](#requisitos)
-   4.1 [Sistema](#sistema)
-   4.2 [Herramientas](#herramientas)
-   4.3 [Bibliotecas](#bibliotecas)
-5. [Instalación y uso](#instalacion-y-uso)
-   5.1- [Clonar el repositorio](#clonar-el-repositorio)
-   5.2- [Estructura](#estructura)
-   5.3- [Cómo ejecutar el proyecto](#como-ejecutar-el-proyecto)
-6. [Metodología](#metodologia)
-   6.1 [Carga y preparar los datos](#carga-y-preparar-los-datos)
-   6.2 [Análisis exploratorio (EDA)](#eda)
-   6.3 [Preprocesamiento](#preprocesamiento)
-   6.4 [Reducción de la dimensionalidad](#reduccion-de-la-dimensionalidad)
-   6.5 [Tratamiento del desbalance](#tratamiento-del-desbalance)
-   6.6 [Entrenamiento](#entrenamiento)
-   6.7 [Validación](#validacion)
-7. [Modelos de Machine Learning](#modelos-de-machine-learning)
-   7.1 [Logistic Regression](#logistic-regression)
-   7.2 [K-Nearest Neighbors](#k-nearest-neighbors)
-   7.3 [Decision Trees](decision-trees)
-   7.4 [Random Forest](#random-forest)
-   7.5 [Support Vector Machine (SVM)](#support-vector-machine)
-   7.6 [Gradient Boosting](#gradient-boosting)
-   7.7 [XGBoost](#xgboost)
-8. [Resultados](#resultados)
-   8.1 [Métricas de evaluación](#metricas-de-evaluacion)
-   8.2 [Comparación de modelos](#comparacion-de-modelos)
-   8.3 [Mejor modelo](#mejor-modelo)
-9. [Conclusiones](#conclusiones)
+1. [Objetivos](#objetivos)<br>
+   1.1 [Objetivo general](#objetivo-general)<br>
+   1.2 [Objetivos específicos](#objetivos-especificos)<br>   
+2. [Dataset](#dataset)<br>
+3. [Variables](#variables)<br>
+4. [Requisitos](#requisitos)<br>
+   4.1 [Sistema](#sistema)<br>
+   4.2 [Herramientas](#herramientas)<br>
+   4.3 [Bibliotecas](#bibliotecas)<br>
+5. [Instalación y uso](#instalacion-y-uso)<br>
+   5.1- [Clonar el repositorio](#clonar-el-repositorio)<br>
+   5.2- [Estructura](#estructura)<br>
+   5.3- [Cómo ejecutar el proyecto](#como-ejecutar-el-proyecto)<br>
+6. [Metodología](#metodologia)<br>
+   6.1 [Carga y preparar los datos](#carga-y-preparar-los-datos)<br>
+   6.2 [Análisis exploratorio (EDA)](#eda)<br>
+   6.3 [Preprocesamiento](#preprocesamiento)<br>
+   6.4 [Reducción de la dimensionalidad](#reduccion-de-la-dimensionalidad)<br>
+   6.5 [Tratamiento del desbalance](#tratamiento-del-desbalance)<br>
+   6.6 [Entrenamiento](#entrenamiento)<br>
+   6.7 [Validación](#validacion)<br>
+7. [Modelos de Machine Learning](#modelos-de-machine-learning)<br>
+   7.1 [Logistic Regression](#logistic-regression)<br>
+   7.2 [K-Nearest Neighbors](#k-nearest-neighbors)<br>
+   7.3 [Decision Trees](decision-trees)<br>
+   7.4 [Random Forest](#random-forest)<br>
+   7.5 [Support Vector Machine (SVM)](#support-vector-machine)<br>
+   7.6 [Gradient Boosting](#gradient-boosting)<br>
+   7.7 [XGBoost](#xgboost)<br>
+8. [Resultados](#resultados)<br>
+   8.1 [Métricas de evaluación](#metricas-de-evaluacion)<br>
+   8.2 [Comparación de modelos](#comparacion-de-modelos)<br>
+   8.3 [Mejor modelo](#mejor-modelo)<br>
+9. [Conclusiones](#conclusiones)<br>
 
 ## 1. Objetivos 🎯 <a id="objetivos"></a>
 
@@ -108,6 +108,7 @@ La escala utilizada para las variables `Historial de pagos`:
 <p align="left">
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="python" width="45" height="45"/>
 </p>
+
 - Python **3.10** o superior.
 - Sistema operativo: Windows, Linux o macOS.
 - Memoria RAM recomendada: **4 GB** o superior.
@@ -117,6 +118,7 @@ La escala utilizada para las variables `Historial de pagos`:
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="vscode" width="45" height="45"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg" alt="jupyter" width="45" height="45"/>
 </p>
+
 - Git
 - GitHub
 - Visual Studio Code
@@ -129,6 +131,7 @@ La escala utilizada para las variables `Historial de pagos`:
 <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Created_with_Matplotlib-logo.svg" width="45"/>
 <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Matplotlib_icon.svg" width="45"/>
 </p>
+
 - pandas
 - NumPy
 - SciPy
@@ -265,9 +268,9 @@ H --> I([Fin])
 
 ### 7.2. K-Nearest Neighbors 👥 <a id="k-nearest-neighbors"></a>
 
-### 7.3. Decision Trees 👥 <a id="decision-trees"></a>
+### 7.3. Decision Trees 🌳 <a id="decision-trees"></a>
 
-### 7.4. Random Forest 🌳 <a id="random-forest"></a>
+### 7.4. Random Forest 🌳🌳🌳 <a id="random-forest"></a>
 
 ### 7.5. Support Vector Machine (SVM) 📐 <a id="support-vector-machine"></a>
 
@@ -327,6 +330,16 @@ El siguiente gráfico de barras presenta un resumen de los resultados obtenidos 
     </tr>
 </table>
 
+
+<table align="center">
+    <tr>
+        <th>Precisión de los Modelos Entrenados</th>
+    </tr>
+    <tr>
+        <td><img src="images/processed/results.svg"/></td>
+    </tr>
+</table>
+
 _Comparación del F1-score entre diferentes algoritmos_
 
 * La **Regresión Logística** y las **Máquinas de Vectores de Soporte (Support Vector Machines, SVM)** mantienen el mismo rendimiento independientemente de la técnica utilizada para tratar el desbalance de clases. En cambio, esto no ocurre con **Random Forest**, probablemente porque los árboles de decisión requieren una gran cantidad de datos para lograr un buen desempeño, mientras que la técnica de submuestreo (*undersampling*) reduce la cantidad de datos disponibles para el entrenamiento.
@@ -356,16 +369,19 @@ OS: Oversampling (SMOTE), US: Undersampling (Cluster Centroids)_
 _**Nota:** Las métricas obtenidas sobre el conjunto de prueba nunca deben utilizarse como información adicional para modificar el proceso de entrenamiento del modelo. Su único propósito es realizar una evaluación final e imparcial de su desempeño._
 
 ### 8.3. Mejor modelo 🏆 <a id="mejor-modelo"></a>
-Aquí debes escribir algo como:
 
-El mejor desempeño fue obtenido por SVM + PCA + SMOTE.
-Accuracy:
-F1-score:
-Recall:
-Precision:
-ROC-AUC:
-<!--
--->
+El mejor desempeño fue obtenido por **Gradient Boosting + PCA + SMOTE**, considerando el **F1-score** como la principal métrica de selección debido al desbalance de clases presente en el conjunto de datos.
+
+| Métrica       |  Resultado |
+| ------------- | ---------: |
+| **Accuracy**  |     0.7584 |
+| **Recall**    |     0.5984 |
+| **Precision** |     0.4676 |
+| **F1-score**  | **0.5250** |
+| **AUC-PR**    |     0.5778 |
+
+La configuración óptima encontrada mediante `GridSearchCV` fue `learning_rate = 0.1`, `max_depth = 5` y `n_estimators = 200`. El modelo alcanzó un equilibrio superior entre **precision** y **recall** para la identificación de clientes morosos, obteniendo el mayor F1-score entre las configuraciones evaluadas.
+
 ## 9. Conclusiones 💡 <a id="conclusiones"></a>
 
 En este estudio se analizaron e implementaron diferentes algoritmos de aprendizaje supervisado, describiendo sus fundamentos matemáticos y aplicándolos al conjunto de datos de la UCI para construir un modelo de clasificación capaz de predecir si un cliente de tarjeta de crédito incurrirá en morosidad durante el mes siguiente.
