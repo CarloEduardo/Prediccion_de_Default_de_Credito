@@ -284,10 +284,22 @@ H --> I([Fin])
 
 Las métricas de evaluación de clasificación comparan la clase real de cada observación con la predicción realizada por el clasificador. Para ilustrar la correspondencia entre las predicciones binarias y la distribución real, puede construirse una **matriz de confusión**.
 
+<!--
 <figure style="text-align: center;">
     <img src="images/raw/Matriz_consudion.jpg" alt="Matriz de confusión" style="width:40em;">
     <figcaption style="font-size:0.8em;"> Matriz de confusión </figcaption>
 </figure>
+-->
+
+<table align="center">
+    <tr>
+        <th>Matriz de confusión</th>
+    </tr>
+    <tr>
+        <td><img src="images/raw/Matriz_consudion.jpg"/></td>
+    </tr>
+</table>
+
 
 La siguiente terminología se utiliza habitualmente para referirse a los valores contenidos en una matriz de confusión:
 
@@ -320,16 +332,6 @@ En principio, el F1-score representa una media armónica entre el recall y la pr
 ### 8.2. Comparación de modelos ⚖️ <a id="comparacion-de-modelos"></a>
 
 El siguiente gráfico de barras presenta un resumen de los resultados obtenidos durante la fase de entrenamiento y validación, en la que todos los algoritmos fueron entrenados utilizando sus mejores hiperparámetros (es decir, aquellos que maximizan el **F1-score** para la clase positiva), empleando ambas técnicas propuestas para abordar el problema del desbalance de clases.
-
-<table>
-    <tr>
-        <th> Precisión de los Modelos Entrenados </th>
-    </tr>
-    <tr>
-        <td><img src="images\processed\results.svg"/></td>
-    </tr>
-</table>
-
 
 <table align="center">
     <tr>
